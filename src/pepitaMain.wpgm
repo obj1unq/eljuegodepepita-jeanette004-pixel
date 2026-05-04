@@ -9,9 +9,34 @@ program PepitaGame {
 	game.height(10)
 	game.width(10)
 	game.boardGround("fondo2.jpg")
-
-  game.addVisualCharacter(pepita)
-  game.addVisual(nido)
-  game.addVisual(silvestre)
+	game.showAttributes(pepita)
+	game.addVisualCharacter(pepita)
+	game.addVisual(energiaPepita)
+	game.addVisual(nido)
+	game.addVisual(manzana)
+	game.addVisual(alpiste)
+	game.addVisual(silvestre)
+	teclas.movimientosDePepita() // nuevo
 	game.start()
+}
+
+//cosas nuevas
+object teclas{
+	method movimientosDePepita(){
+		keyboard.right().onPressDo(
+			{pepita.irA(pepita.position().right(1))}
+		)
+		keyboard.left().onPressDo(
+			{pepita.irA(pepita.position().left(1))}
+		)
+		keyboard.up().onPressDo(
+			{pepita.irA(pepita.position().up(1))}
+		)
+		keyboard.down().onPressDo(
+			{pepita.irA(pepita.position().down(1))}
+		)
+		keyboard.c().onPressDo(
+			{pepita.comer(game.uniqueCollider(pepita))}
+		)
+	}
 }
