@@ -11,6 +11,10 @@ object pepita {
 		return self.position()==silvestre.position()
 	}
 	
+	method cae(altura){
+		position=game.at(position.x(), 0.max(position.y()-altura))
+	}
+	
     method image() {
 	 if (self.estaCansada() || self.estaConSilvestre()) {
 		return "pepita-gris.png"
@@ -32,8 +36,20 @@ object pepita {
 		return energia
 	}   
 	method irA(nuevaPosicion){
+		if(not self.estaCansada() && not self.estaEnElBorde(nuevaPosicion)){
 		self.volar(position.distance(nuevaPosicion)) 
 		position=nuevaPosicion
+		}if(self.estaCansada()){
+			game.stop()
+		}
+	}
+
+	method estaEnElBorde(nuevaPosicion){
+		return nuevaPosicion.x() == game.width() ||
+		nuevaPosicion.x() < 0 || 
+		nuevaPosicion.y() == game.height()||
+		nuevaPosicion.y() < 0
+
 	}
 	
 }

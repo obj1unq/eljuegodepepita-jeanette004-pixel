@@ -10,13 +10,14 @@ program PepitaGame {
 	game.width(10)
 	game.boardGround("fondo2.jpg")
 	game.showAttributes(pepita)
-	game.addVisualCharacter(pepita)
+	game.addVisual(pepita) //antes era addvisualcharacter
 	game.addVisual(energiaPepita)
 	game.addVisual(nido)
 	game.addVisual(manzana)
 	game.addVisual(alpiste)
 	game.addVisual(silvestre)
 	teclas.movimientosDePepita() // nuevo
+	game.onTick(800, "gravedad", {pepita.cae(1)})
 	game.start()
 }
 
