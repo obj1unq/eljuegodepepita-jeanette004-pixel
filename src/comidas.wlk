@@ -12,6 +12,9 @@ object manzana {
 	method madurar() {
 		madurez = madurez + 1
 	}
+	method choqueCon(ave){
+		//no hace nada
+	}
 }
 
 object alpiste {
@@ -20,6 +23,9 @@ object alpiste {
 	method energiaQueOtorga() {
 		return 20
 	} 
+	method choqueCon(ave){
+		//no hace nada
+	}
 
 }
 

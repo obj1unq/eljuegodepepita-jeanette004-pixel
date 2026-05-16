@@ -14,7 +14,7 @@ object pepita {
 	method cae(altura){
 		position=game.at(position.x(), 0.max(position.y()-altura))
 	}
-	
+
     method image() {
 	 if (self.estaCansada() || self.estaConSilvestre()) {
 		return "pepita-gris.png"
@@ -62,11 +62,18 @@ object energiaPepita {
 object nido {
 	var property position = game.at(7,7)
 	method image()= "nido.png"
+	method choqueCon(ave){
+		game.stop()
+	}
 }
 
 object silvestre {
+	var presa = pepita 
 	method image() = "silvestre.png"
-	method position()= game.at(pepita.position().x().max(3),0)
+	method position()= game.at(presa.position().x().max(3),0)
+	method choqueCon(ave){
+		game.stop()
+	}
 
 }
 
