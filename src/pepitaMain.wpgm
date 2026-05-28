@@ -1,0 +1,24 @@
+import pepita.*
+import comidas.*
+// import niveles.*
+import extras.*
+import wollok.game.*
+
+program PepitaGame {
+	game.title("Pepita")
+	game.height(10)
+	game.width(10)
+	game.boardGround("fondo2.jpg")
+	game.showAttributes(pepita)
+	game.addVisual(pepita) 
+	game.addVisual(energiaPepita)
+	game.addVisual(nido)
+	game.onTick(3000, "generar comida", {comidas.generarNuevaComida()})
+	game.addVisual(muro)
+	game.addVisual(silvestre)
+	juego.movimientosDePepita() 
+	//juego.gravedad()
+	juego.colisiones()
+	game.start()
+}
+
