@@ -10,43 +10,15 @@ program PepitaGame {
 	game.width(10)
 	game.boardGround("fondo2.jpg")
 	game.showAttributes(pepita)
-	game.addVisual(pepita) //antes era addvisualcharacter
+	game.addVisual(pepita) 
 	game.addVisual(energiaPepita)
 	game.addVisual(nido)
-	game.addVisual(manzana)
-	game.addVisual(alpiste)
+	game.onTick(3000, "generar comida", {comidas.generarNuevaComida()})
+	game.addVisual(muro)
 	game.addVisual(silvestre)
-	juego.movimientosDePepita() // nuevo
-	juego.gravedad()
+	juego.movimientosDePepita() 
+	//juego.gravedad()
 	juego.colisiones()
 	game.start()
 }
 
-//cosas nuevas
-
-object juego{// nuevo
-	method colisiones(){
-		game.onCollideDo(pepita, {objeto=>objeto.choqueCon(pepita)})
-	}
-
-	method movimientosDePepita(){
-		keyboard.right().onPressDo(
-			{pepita.irA(pepita.position().right(1))}
-		)
-		keyboard.left().onPressDo(
-			{pepita.irA(pepita.position().left(1))}
-		)
-		keyboard.up().onPressDo(
-			{pepita.irA(pepita.position().up(1))}
-		)
-		keyboard.down().onPressDo(
-			{pepita.irA(pepita.position().down(1))}
-		)
-		keyboard.c().onPressDo(
-			{pepita.comer(game.uniqueCollider(pepita))}
-		)
-	}
-	method gravedad(){
-		game.onTick(800, "gravedad", {pepita.cae(1)})// nuevo
-	}
-}

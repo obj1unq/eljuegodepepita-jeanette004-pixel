@@ -1,9 +1,9 @@
 import wollok.game.*
 
-object manzana {
+class Manzana {
 	const base= 5
 	var madurez = 1
-	var property position = game.at(2,6)
+	var property position 
 	method image() = "manzana.png"
 	
 	method energiaQueOtorga() {
@@ -13,19 +13,21 @@ object manzana {
 		madurez = madurez + 1
 	}
 	method choqueCon(ave){
-		//no hace nada
+		ave.comer(self)
 	}
 }
 
-object alpiste {
+class Alpiste {
     var property position = game.at(2,2)
-	method image() = "alpiste.png"
+    const property peso
+    method image() = "alpiste.png"
 	method energiaQueOtorga() {
-		return 20
+		return peso
 	} 
 	method choqueCon(ave){
-		//no hace nada
+		ave.comer(self)
 	}
 
 }
+
 
